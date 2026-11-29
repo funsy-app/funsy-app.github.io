@@ -205,7 +205,7 @@
   .news h3 { margin: 0 0 12px; font: 600 15px "Geist Mono", monospace; color: var(--accent); }
   .news ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--fg-2); }
   .news .close { position: absolute; top: 18px; right: 18px; height: 34px; font-size: 13px; }
-  .platforms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+  .platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
   .platform { border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; background: var(--surface); }
   .platform.mine { border-color: var(--accent-line); box-shadow: 0 0 0 1px var(--accent-line), 0 20px 50px -20px var(--accent-soft); }
   .platform h3 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
@@ -221,6 +221,8 @@
   .lead-sm { margin: 0 0 2px; font-size: 14px; color: var(--muted); }
   .cmd { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 42px; padding: 0 6px 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
   .cmd code { font: 12.5px "Geist Mono", monospace; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmd.multiline { height: auto; padding: 8px 6px 8px 14px; align-items: flex-start; }
+  .cmd.multiline code { white-space: normal; overflow-wrap: anywhere; line-height: 1.6; padding-top: 4px; }
   .cmd .copy { flex: none; height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: 500 12.5px "Geist", sans-serif; cursor: pointer; transition: border-color 140ms ease; }
   .cmd .copy:hover { border-color: var(--accent-line); }
   .note { margin: 4px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--bg-2); font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -492,9 +494,13 @@
     <article class="platform" data-os="windows"><h3>Windows</h3>
       <a class="file" data-asset="exe" href="https://github.com/funsy-app/funsy-app/releases/latest">Installer (.exe)<b>↓</b></a>
       <p class="note">Windows may warn that the app is unrecognised. Choose More info, then Run anyway.</p></article>
-    <article class="platform" data-os="macos"><h3>macOS</h3>
+    <article class="platform" data-os="macos" id="macos"><h3>macOS</h3>
+      <p class="arch">Install or update: paste this in Terminal</p>
+      <div class="cmd multiline"><code>curl -fsSL https://funsy-app.github.io/install.sh | sh</code><button class="copy" type="button" data-copy="curl -fsSL https://funsy-app.github.io/install.sh | sh">Copy</button></div>
+      <p class="arch">Or the disk image</p>
       <a class="file" data-asset="dmg" href="https://github.com/funsy-app/funsy-app/releases/latest">Apple Silicon (.dmg)<b>↓</b></a>
-      <p class="note">First launch: right-click the app and choose Open.</p></article>
+      <p class="note">macOS will say Funsy is damaged. After copying it to Applications, run this in Terminal:</p>
+      <div class="cmd multiline"><code>xattr -dr com.apple.quarantine /Applications/Funsy.app</code><button class="copy" type="button" data-copy="xattr -dr com.apple.quarantine /Applications/Funsy.app">Copy</button></div></article>
     <article class="platform" data-os="linux"><h3>Linux</h3><div id="linux"></div>
       <div class="server">
         <h4>Server</h4>
@@ -631,13 +637,18 @@ const RELEASES = "https://github.com/funsy-app/funsy-app/releases";
 // [button, what it is, the file it downloads]
 const HERO = {
   windows: ["Download for Windows", "Windows 10 and 11 · 64-bit", "exe"],
-  macos: ["Download for macOS", "Apple Silicon", "dmg"],
+  macos: ["Install on macOS", "Apple Silicon", "dmg"],
   linux: ["Download for Linux", "AppImage, x86_64", "appimage-x86_64"],
 };
 const paintHero = (version) => {
+  // A Mac won't open an app a browser downloaded (it isn't signed by Apple), so the
+  // button takes Mac visitors to the install command instead of the dmg.
+  const button = os === "macos"
+    ? `<a class="btn lg primary" href="#macos">${HERO[os][0]}</a>`
+    : `<a class="btn lg primary" data-asset="${HERO[os][2]}" href="${RELEASES}/latest">↓ ${HERO[os][0]}</a>`;
   document.getElementById("hero-cta").innerHTML = os === "unknown"
     ? `<p>Funsy runs on Windows, macOS and Linux.</p><a class="btn lg primary" href="#download">See downloads</a>`
-    : `<a class="btn lg primary" data-asset="${HERO[os][2]}" href="${RELEASES}/latest">↓ ${HERO[os][0]}</a><small>${version ? `${version} · ` : ""}${HERO[os][1]}</small><a class="link" href="#download">Other platforms</a>`;
+    : `${button}<small>${version ? `${version} · ` : ""}${HERO[os][1]}</small><a class="link" href="#download">Other platforms</a>`;
 };
 paintHero();
 document.querySelector(`.platform[data-os="${os}"]`)?.classList.add("mine");
