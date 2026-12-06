@@ -634,21 +634,12 @@ const detectOs = () => {
 };
 const os = ["windows", "macos", "linux", "unknown"].includes(params.get("os")) ? params.get("os") : detectOs();
 const RELEASES = "https://github.com/funsy-app/funsy-app/releases";
-// [button, what it is, the file it downloads]
-const HERO = {
-  windows: ["Download for Windows", "Windows 10 and 11 · 64-bit", "exe"],
-  macos: ["Install on macOS", "Apple Silicon", "dmg"],
-  linux: ["Download for Linux", "AppImage, x86_64", "appimage-x86_64"],
-};
+// The hero button takes everyone to the downloads, where their platform is marked.
+const HERO = { windows: "Download for Windows", macos: "Download for macOS", linux: "Download for Linux" };
 const paintHero = (version) => {
-  // A Mac won't open an app a browser downloaded (it isn't signed by Apple), so the
-  // button takes Mac visitors to the install command instead of the dmg.
-  const button = os === "macos"
-    ? `<a class="btn lg primary" href="#macos">${HERO[os][0]}</a>`
-    : `<a class="btn lg primary" data-asset="${HERO[os][2]}" href="${RELEASES}/latest">↓ ${HERO[os][0]}</a>`;
-  document.getElementById("hero-cta").innerHTML = os === "unknown"
-    ? `<p>Funsy runs on Windows, macOS and Linux.</p><a class="btn lg primary" href="#download">See downloads</a>`
-    : `${button}<small>${version ? `${version} · ` : ""}${HERO[os][1]}</small><a class="link" href="#download">Other platforms</a>`;
+  const label = HERO[os] ?? "Download Funsy";
+  document.getElementById("hero-cta").innerHTML =
+    `<a class="btn lg primary" href="#download">↓ ${label}</a><small>${version ? `${version} · ` : ""}Windows, macOS and Linux</small>`;
 };
 paintHero();
 document.querySelector(`.platform[data-os="${os}"]`)?.classList.add("mine");
