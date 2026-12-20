@@ -223,6 +223,7 @@
   .cmd code { font: 12.5px "Geist Mono", monospace; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cmd.multiline { height: auto; padding: 8px 6px 8px 14px; align-items: flex-start; }
   .cmd.multiline code { white-space: normal; overflow-wrap: anywhere; line-height: 1.6; padding-top: 4px; }
+  .cmd.multiline.lines code { white-space: pre-wrap; overflow-wrap: anywhere; text-overflow: clip; }
   .cmd .copy { flex: none; height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: 500 12.5px "Geist", sans-serif; cursor: pointer; transition: border-color 140ms ease; }
   .cmd .copy:hover { border-color: var(--accent-line); }
   .note { margin: 4px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--bg-2); font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -263,7 +264,7 @@
 
 <nav class="topbar" id="topbar"><div class="wrap">
   <a class="wordmark" href="#top" aria-label="Funsy"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#funsy-mark"/></svg><span>funs<em>y</em></span></a>
-  <div class="nav"><a href="#sync">Sync</a><a href="#devices">Devices</a><a href="#download">Download</a></div>
+  <div class="nav"><a href="#player">Player</a><a href="#sync">Sync</a><a href="#devices">Devices</a><a href="#download">Download</a></div>
   <div class="top-right"><a class="btn ghost" href="discord/" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#discord-logo"/></svg> Discord</a><a class="btn" href="#" data-patreon hidden>Support on Patreon</a></div>
 </div></nav>
 
@@ -305,6 +306,21 @@
     <div class="mode"><h3>Desktop or VR, one setup</h3><p>Go from your screen to your headset without changing anything else.</p></div>
     <div class="mode"><h3>Ready next time</h3><p>Funsy remembers your devices. Open it, pick a video, press play.</p></div>
     <div class="mode"><h3>Windows, macOS and Linux</h3><p>The same app, whichever computer you use.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="player"><div class="wrap">
+  <div class="spot-head reveal">
+    <div><p class="eyebrow">Built-in player</p><h2 class="h2">Drop a video and play.</h2></div>
+    <p class="lead">Funsy has a player of its own. It plays almost any video file and finds the scripts that go with it.</p>
+  </div>
+  <div class="modes three reveal">
+    <div class="mode"><h3>A list of videos</h3><p>Line up a whole evening. Each video plays with its own scripts and toys.</p></div>
+    <div class="mode"><h3>Scripts that load themselves</h3><p>The scripts next to a video load with it and go to the right toys.</p></div>
+    <div class="mode"><h3>Drag and drop</h3><p>Drop videos, scripts and subtitles straight onto Funsy.</p></div>
+    <div class="mode"><h3>Plays almost anything</h3><p>MP4, MKV, WebM, HEVC, AV1 and more, smooth even in 4K.</p></div>
+    <div class="mode"><h3>Subtitles</h3><p>A video's subtitles come with it, and you choose how they look.</p></div>
+    <div class="mode"><h3>Back where you left off</h3><p>Next time, your list and its scripts are still there.</p></div>
   </div>
 </div></section>
 
@@ -502,6 +518,18 @@
       <p class="note">macOS will say Funsy is damaged. After copying it to Applications, run this in Terminal:</p>
       <div class="cmd multiline"><code>xattr -dr com.apple.quarantine /Applications/Funsy.app</code><button class="copy" type="button" data-copy="xattr -dr com.apple.quarantine /Applications/Funsy.app">Copy</button></div></article>
     <article class="platform" data-os="linux"><h3>Linux</h3><div id="linux"></div>
+      <div class="server" id="nixos">
+        <h4>NixOS</h4>
+        <p class="lead-sm">Add Funsy's flake to your configuration. Updates come with it.</p>
+        <div class="cmd multiline lines"><code># flake.nix
+inputs.funsy.url = "github:funsy-app/funsy-app";
+
+# your NixOS configuration
+imports = [ inputs.funsy.nixosModules.default ];
+programs.funsy.enable = true;</code><button class="copy" type="button" data-copy='inputs.funsy.url = "github:funsy-app/funsy-app";
+imports = [ inputs.funsy.nixosModules.default ];
+programs.funsy.enable = true;'>Copy</button></div>
+      </div>
       <div class="server">
         <h4>Server</h4>
         <p class="lead-sm">Run Funsy on a home server and open it in your browser.</p>

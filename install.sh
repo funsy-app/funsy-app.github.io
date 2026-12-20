@@ -52,7 +52,7 @@ if [ ! -w "$dir" ]; then
 fi
 app=$dir/Funsy.app
 
-running() { pgrep -f "Funsy.app/Contents/MacOS/funsy" >/dev/null 2>&1; }
+running() { pgrep -if "Funsy.app/Contents/MacOS/funsy" >/dev/null 2>&1; }
 if running; then
   printf 'Quitting Funsy\n'
   osascript -e "tell application id \"$bundle_id\" to quit" </dev/null >/dev/null 2>&1 || true
@@ -61,7 +61,7 @@ if running; then
     sleep 1
     i=$((i + 1))
   done
-  running && fail "Funsy is still running. Quit it from its menu bar icon, then run this again."
+  running && fail "Funsy is still running. Quit it, then run this again."
 fi
 
 # Copied next to the old one first, so a failed copy leaves the installed Funsy alone.
