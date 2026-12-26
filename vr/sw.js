@@ -1,5 +1,5 @@
 // Keeps this page's own files, so that it opens without the internet.
-const KEPT = "funsy-vr-1";
+const KEPT = "funsy-vr-2";
 const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "../assets/fonts/Geist-Variable.woff2"];
 
 self.addEventListener("install", (event) => {

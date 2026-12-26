@@ -15,10 +15,11 @@
   main { display: grid; justify-items: center; gap: 20px; padding: 32px; }
   img { width: 112px; height: 112px; }
   h1 { margin: 0 0 12px; font-size: 40px; font-weight: 650; letter-spacing: -.02em; }
-  a, button { width: 320px; padding: 20px 28px; border: 0; border-radius: 16px; font: 600 22px "Geist", sans-serif; text-align: center; text-decoration: none; cursor: pointer; transition: filter .15s; }
+  a { width: 320px; padding: 20px 28px; border: 0; border-radius: 16px; font: 600 22px "Geist", sans-serif; text-align: center; text-decoration: none; cursor: pointer; transition: filter .15s; }
   a { background: #f0a675; color: #20140a; }
-  button { background: #2c251f; color: #f3e9d8; }
-  a:hover, button:hover { filter: brightness(1.12); }
+  a:hover { filter: brightness(1.12); }
+  p { max-width: 420px; margin: 0; color: #a59076; font-size: 18px; text-align: center; text-wrap: balance; }
+  b { color: #f3e9d8; font-weight: 600; }
   [hidden] { display: none; }
 </style>
 </head>
@@ -27,30 +28,23 @@
   <img src="icon-192.png" alt="">
   <h1>Funsy VR</h1>
   <a href="funsyvr://open">Open Funsy VR</a>
-  <button id="add" type="button" hidden>Add to your apps</button>
+  <p id="keep"></p>
 </main>
 <script>
-  const add = document.getElementById("add");
-  let offer = null;
+  const keep = document.getElementById("keep");
 
   navigator.serviceWorker?.register("sw.js");
 
-  addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    offer = event;
-    add.hidden = false;
-  });
-
-  addEventListener("appinstalled", () => (add.hidden = true));
-
-  add.addEventListener("click", async () => {
-    await offer.prompt();
-    offer = null;
-    add.hidden = true;
-  });
+  // Only the Quest's own browser can add a page to the library.
+  keep.innerHTML = navigator.userAgent.includes("OculusBrowser")
+    ? "To keep this in your library, choose <b>Add shortcut to Library</b> in the browser's <b>⋮</b> menu."
+    : "For a shortcut in your library, open this page in the Quest's own browser.";
 
   // Opened from the apps, it is only a way to Funsy VR: no press where the browser allows it.
-  if (matchMedia("(display-mode: standalone)").matches) location.href = "funsyvr://open";
+  if (matchMedia("(display-mode: standalone)").matches) {
+    keep.hidden = true;
+    location.href = "funsyvr://open";
+  }
 </script>
 </body>
 </html>
