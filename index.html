@@ -228,6 +228,18 @@
   .cmd .copy:hover { border-color: var(--accent-line); }
   .note { margin: 4px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--bg-2); font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 
+  .headsets { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 56px; align-items: start; }
+  .headsets .get { display: flex; flex-direction: column; gap: 12px; }
+  .headsets h4 { margin: 4px 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .headsets .lead-sm { font-size: 15px; line-height: 1.5; }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 14px; font-size: 15px; line-height: 1.5; color: var(--fg-2); }
+  .steps li { counter-increment: step; position: relative; padding-left: 40px; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 600 13px "Geist Mono", monospace; }
+  .headsets b { color: var(--fg); font-weight: 600; }
+  .headsets .file b { color: var(--accent); font-weight: 700; }
+  .headsets a:not(.file) { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+  .headsets a:not(.file):hover { text-decoration-color: var(--accent); }
+
   /* support */
   .support-box { position: relative; overflow: hidden; border: 1px solid var(--accent-line); border-radius: 28px; background: var(--surface); padding: 64px; display: flex; align-items: center; gap: 48px; }
   .support-box::before { content: ""; position: absolute; inset: -40% -10% auto 40%; height: 160%; background: radial-gradient(40% 40% at 60% 50%, var(--accent-soft), transparent 70%); pointer-events: none; }
@@ -545,6 +557,24 @@ programs.funsy.enable = true;'>Copy</button></div>
       </div>
     </article>
   </div>
+  <!-- Shown once a release has the Quest app (?quest=1 previews it). -->
+  <article class="platform headsets reveal" id="headsets" hidden>
+    <div class="get"><h3>VR headset</h3>
+      <p class="lead-sm">Funsy VR plays your videos in the headset. Your toys stay connected to Funsy on your computer.</p>
+      <p class="arch">Quest 3</p>
+      <a class="file" data-asset="quest" href="https://github.com/funsy-app/funsy-app/releases/latest">Funsy VR (.apk)<b>↓</b></a>
+      <p class="arch">PC VR</p>
+      <p class="lead-sm">It comes with Funsy for Windows and Linux (x86_64). Start SteamVR, then click <b>Open in PC VR</b> in Funsy.</p></div>
+    <div class="get">
+      <h4>Installing it on a Quest 3</h4>
+      <ol class="steps">
+        <li>In the Quest, install the free <a href="https://www.meta.com/experiences/lucid-vr-web-browser/1344144062119839/" target="_blank" rel="noopener">LuciD browser</a> and download Funsy VR with it. The Quest's own browser can't download apps.</li>
+        <li>Open <b>Files → Download</b>, select Funsy VR and click <b>Install</b>. The first time, click <b>Settings</b> and turn on <b>Allow from this source</b>.</li>
+        <li>Open <b>Funsy VR</b>. It's under <b>Unknown sources</b> in your library.</li>
+      </ol>
+      <p class="note"><b>Want it with your other apps?</b> Open <a href="vr/">funsy-app.github.io/vr</a> in the Quest's own browser and choose <b>Add shortcut to Library</b> in its <b>⋮</b> menu.</p>
+    </div>
+  </article>
   <p class="dl-help">Questions or problems? <a href="discord/" target="_blank" rel="noopener">Ask on Discord</a>.</p>
 </div></section>
 
@@ -709,9 +739,12 @@ const ASSETS = {
   "arch-x86_64": new RegExp(`${X64}.*\\.pkg\\.tar\\.`, "i"),
   "flatpak-x86_64": new RegExp(`${X64}.*\\.flatpak$`, "i"),
   "flatpak-arm64": new RegExp(`${ARM}.*\\.flatpak$`, "i"),
+  quest: /quest\.apk$/i,
   "server-x86_64": new RegExp(`server.*${X64}.*\\.tar\\.gz$`, "i"),
   "server-arm64": new RegExp(`server.*${ARM}.*\\.tar\\.gz$`, "i"),
 };
+const headsets = document.getElementById("headsets");
+if (params.get("quest") === "1") headsets.hidden = false;
 const ver = document.getElementById("ver");
 const noRelease = (text) => {
   ver.textContent = text;
@@ -724,6 +757,7 @@ const showRelease = (release) => {
   document.querySelectorAll("[data-asset]").forEach((link) => {
     const asset = release.assets.find((a) => !/\.sig$/i.test(a.name) && ASSETS[link.dataset.asset]?.test(a.name));
     if (asset) link.href = asset.browser_download_url;
+    if (asset && link.dataset.asset === "quest") headsets.hidden = false;
   });
   // The changelog's bullet points, as plain text.
   const points = (release.body || "").split("\n").map((l) => l.trim()).filter((l) => /^[-*] /.test(l))
