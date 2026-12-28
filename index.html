@@ -266,6 +266,57 @@
   .dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg); }
   .theme-name { min-width: 64px; color: var(--fg); font-weight: 500; }
 
+  /* ---------- narrower windows ---------- */
+  @media (max-width: 1264px) {
+    .stage { width: 100%; margin-left: 0; }
+  }
+  @media (max-width: 1000px) {
+    .hero { padding: 56px 0 64px; }
+    .hero h1 { font-size: clamp(42px, 9vw, 76px); }
+    .players ul { grid-template-columns: repeat(6, 1fr); row-gap: 24px; }
+    .section { padding: 80px 0; }
+    .h2 { font-size: clamp(36px, 6vw, 52px); }
+    .spot-head { grid-template-columns: 1fr; gap: 20px; margin-bottom: 36px; }
+    .wave-rows { zoom: 1.25; }
+    .handy { grid-template-columns: 1fr; gap: 40px; }
+    .handy > .pic { height: auto; }
+    .vr .wrap { grid-template-columns: 1fr; gap: 40px; padding: 64px 0; }
+    .vr .showcase { order: 1; margin-top: 0; }
+    .vr h2 { font-size: clamp(34px, 6vw, 44px); }
+    .platforms, .headsets { grid-template-columns: minmax(0, 1fr); }
+    /* The visitor's own system first. */
+    .platform.mine { order: -1; }
+    .support-box { flex-direction: column; align-items: flex-start; gap: 32px; padding: 48px 40px; }
+    .support-box .btns { margin-left: 0; flex-wrap: wrap; }
+    .themes { margin-left: 0; flex-wrap: wrap; }
+  }
+  @media (max-width: 760px) {
+    .nav a:not([href="#download"]) { display: none; }
+    .modes.three, .pair { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .wrap { width: calc(100% - 32px); }
+    .topbar .wrap { height: 60px; gap: 24px; }
+    .top-right .btn { padding: 0 4px; }
+    .hero h1 { text-wrap: balance; }
+    .hero h1 br { display: none; }
+    .hero .sub, .lead { font-size: 17px; }
+    .shots, .vr .shots { border-radius: 12px; }
+    .shot-tabs, .vr .shot-tabs { margin-top: 16px; gap: 6px; }
+    .shot-tab { height: 34px; padding: 0 12px; font-size: 13px; }
+    .players ul { grid-template-columns: repeat(4, 1fr); }
+    .section { padding: 64px 0; }
+    .modes { grid-template-columns: 1fr; }
+    .sync-panel { padding: 18px 10px 14px; }
+    .wave-rows { zoom: 1; }
+    .wave-rows [data-wave-row] > div:nth-child(2) { width: 104px; }
+    .pic { padding: 20px; }
+    .big-card .pic { height: auto; padding: 20px; }
+    .big-card h3 { font-size: 26px; }
+    .platform { padding: 20px 16px; }
+    .support-box { padding: 32px 20px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .scroll, .ring, .tick { animation: none; }
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -287,7 +338,7 @@
 
 <header class="hero" id="top"><div class="wrap">
   <div class="hero-copy">
-    <h1>Your videos, your toys,<br>perfectly <em>in sync.</em></h1>
+    <h1>Your videos, your toys,<br> perfectly <em>in sync.</em></h1>
     <p class="sub">One app plays your funscripts on every device while you watch in the player you already use, on your desktop or in VR.</p>
     <div class="cta" id="hero-cta"></div>
   </div>
