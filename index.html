@@ -95,7 +95,7 @@
 
   /* The app: one picture per feature, in the page's theme. */
   .showcase { margin: 24px 0 0; }
-  .stage { position: relative; width: min(1240px, 100vw); margin: 0 auto; }
+  .stage { position: relative; width: min(1240px, 100vw); margin-left: calc((100% - min(1240px, 100vw)) / 2); }
   .shots { position: relative; aspect-ratio: 1440 / 900;
     border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); background: var(--bg);
     box-shadow: 0 60px 120px -40px rgba(0,0,0,.55), 0 0 0 1px var(--line-soft); }
@@ -121,13 +121,16 @@
   .players { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); }
   .players .wrap { padding: 40px 0 44px; }
   .players h2 { margin: 0 0 24px; font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: .12em; font-family: "Geist Mono", monospace; }
-  .players ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(11, 1fr); gap: 8px; }
+  .players ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
   .player { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 12.5px; color: var(--fg-2); text-align: center; line-height: 1.3; }
   .app-icon { width: 56px; height: 56px; border-radius: 15px; overflow: hidden; display: grid; place-items: center;
     box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 20px -8px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.08); transition: transform 180ms ease, box-shadow 180ms ease; }
   .player:hover .app-icon { transform: translateY(-3px) scale(1.04); box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 14px 28px -10px rgba(0,0,0,.5); }
   .app-icon svg { width: 30px; height: 30px; }
   .app-icon.pad-sm img { width: 44px; height: 44px; }
+  .player .beta { margin-top: -4px; }
+  .beta { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); color: var(--accent);
+    font: 600 11px/1.2 "Geist", sans-serif; letter-spacing: 0; vertical-align: middle; }
   .app-icon.full img { width: 100%; height: 100%; object-fit: cover; }
 
   /* ---------- sections ---------- */
@@ -186,9 +189,10 @@
 
   /* vr */
   .vr { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); }
-  .vr .wrap { display: grid; grid-template-columns: auto 1fr; gap: 72px; align-items: center; padding: 56px 0; }
-  .vr-frame { display: block; width: auto; height: 480px; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgba(0,0,0,.5); }
-  .vr h3 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.03em; font-weight: 700; }
+  .vr .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; padding: 72px 0; }
+  .vr-frame { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgba(0,0,0,.5); }
+  .vr h2 { margin: 0 0 14px; font-size: 44px; line-height: 1.06; letter-spacing: -0.04em; font-weight: 700; text-wrap: balance; }
+  .vr h2 .beta { margin-left: 6px; font-size: 13px; padding: 5px 11px; transform: translateY(-4px); }
   .vr p { margin: 0; font-size: 18px; color: var(--fg-2); }
   .vr-points { margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 20px; max-width: 520px; }
   .vr-points li { position: relative; padding-left: 30px; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
@@ -276,7 +280,7 @@
 
 <nav class="topbar" id="topbar"><div class="wrap">
   <a class="wordmark" href="#top" aria-label="Funsy"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#funsy-mark"/></svg><span>funs<em>y</em></span></a>
-  <div class="nav"><a href="#player">Player</a><a href="#sync">Sync</a><a href="#devices">Devices</a><a href="#download">Download</a></div>
+  <div class="nav"><a href="#player">Player</a><a href="#sync">Sync</a><a href="#devices">Devices</a><a href="#vr">VR</a><a href="#download">Download</a></div>
   <div class="top-right"><a class="btn ghost" href="discord/" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#discord-logo"/></svg> Discord</a><a class="btn" href="#" data-patreon hidden>Support on Patreon</a></div>
 </div></nav>
 
@@ -296,6 +300,7 @@
   <h2>Works with your player</h2>
   <ul>
       <li class="player"><span class="app-icon pad" style="background: var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--accent-fg)" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span><span>Built-in player</span></li>
+      <li class="player"><span class="app-icon full"><img src="vr/icon-192.png" alt="" loading="lazy"></span><span>Funsy VR</span><span class="beta">Beta</span></li>
       <li class="player"><span class="app-icon pad" style="background: #FF8800"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.0319 0c-.8823 0-1.0545.136-1.0545.136-.1738.056-.3556.255-.4105.43L9.683 3.3808c.4729.1729 1.3222.4266 2.2337.4266 1.0987 0 2.017-.3494 2.3763-.5075L13.4352.566c-.055-.1755-.237-.3707-.4067-.4374 0 0-.1142-.1286-.9966-.1286zm3.5645 7.455c-.3601.34-1.3276.9373-3.6797.9373-2.2929 0-3.189-.5678-3.5213-.9113l-1.3887 4.4227c.2272.3614 1.2539 1.5594 4.8847 1.5594 3.7569 0 4.8539-1.3467 5.0649-1.6737zm-8.5897 4.4487l-1.0025 3.1922H4.3428c-.2486 0-.5097.1932-.5826.4315l-2.334 7.6317a.3962.3962 0 0 0-.0169.1537c-.0008.0053-.002.0099-.002.016 0 .0839.0233.226.0233.226.0322.2456.2612.4452.5098.4452h20.1192c.2487 0 .4768-.1994.5098-.4453 0 0 .0234-.142.0234-.226a.0245.0245 0 0 0-.0025-.01.3201.3201 0 0 0 .0024-.0313.4096.4096 0 0 0-.019-.1282l-2.3339-7.6318c-.0729-.2383-.334-.4314-.5826-.4314h-1.6636l.2005.6391c-.2407.4854-1.4886 2.38-6.3027 2.38-4.6003 0-5.8288-1.73-6.1107-2.3072z"/></svg></span><span>VLC</span></li>
       <li class="player"><span class="app-icon pad" style="background: #691F69"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.312 22.775c-6.153 0-11.142-4.988-11.142-11.142S6.16.491 12.312.491c6.154 0 11.142 4.989 11.142 11.142s-4.988 11.142-11.142 11.142zm.643-20.464a8.587 8.587 0 1 0 0 17.174 8.587 8.587 0 0 0 0-17.174zm-1.113 15.257a5.517 5.517 0 1 1 0-11.034 5.517 5.517 0 0 1 0 11.034zm-1.399-7.995L14.4 11.97l-3.957 2.518V9.573z"/></svg></span><span>MPV</span></li>
       <li class="player"><span class="app-icon pad-sm" style="background: #f4f4f4"><img src="assets/players/mpchc.png" alt="" loading="lazy"></span><span>MPC-HC /<br>MPC-BE</span></li>
@@ -316,7 +321,7 @@
   </div>
   <div class="modes three reveal">
     <div class="mode"><h3>Desktop or VR, one setup</h3><p>Go from your screen to your headset without changing anything else.</p></div>
-    <div class="mode"><h3>Ready next time</h3><p>Funsy remembers your devices. Open it, pick a video, press play.</p></div>
+    <div class="mode"><h3>Ready next time</h3><p>Your devices connect by themselves. Pick a video, press play.</p></div>
     <div class="mode"><h3>Windows, macOS and Linux</h3><p>The same app, whichever computer you use.</p></div>
   </div>
 </div></section>
@@ -329,7 +334,7 @@
   <div class="modes three reveal">
     <div class="mode"><h3>A list of videos</h3><p>Line up a whole evening. Each video plays with its own scripts and toys.</p></div>
     <div class="mode"><h3>Scripts that load themselves</h3><p>The scripts next to a video load with it, ready to play.</p></div>
-    <div class="mode"><h3>Drag and drop</h3><p>Drop videos, scripts and subtitles straight onto Funsy.</p></div>
+    <div class="mode"><h3>Your own bookmarks</h3><p>Mark the moments you like and jump back to them.</p></div>
     <div class="mode"><h3>Plays almost anything</h3><p>MP4, MKV, WebM, HEVC, AV1 and more, smooth even in 4K.</p></div>
     <div class="mode"><h3>Subtitles</h3><p>A video's subtitles come with it, and you choose how they look.</p></div>
     <div class="mode"><h3>Back where you left off</h3><p>Next time, your list and its scripts are still there.</p></div>
@@ -459,9 +464,10 @@
 
     </div>
   </div>
-  <div class="modes three reveal" style="margin-top: 14px">
+  <div class="modes reveal" style="margin-top: 14px">
     <div class="mode"><h3>Scripts find their toys</h3><p>Load a script and it goes to the toy that can play it. One click undoes it.</p></div>
     <div class="mode"><h3>Toys that join later</h3><p>Turn a toy on mid-video and it takes the scripts no toy is playing yet.</p></div>
+    <div class="mode"><h3>One script, every axis</h3><p>Scripts with every axis in one file work, funscript 2.0 included.</p></div>
     <div class="mode"><h3>Mapped like last time</h3><p>A video's scripts go to the same toys as the last time you played it.</p></div>
   </div>
 </div></section>
@@ -502,13 +508,13 @@
   </div>
 </div></section>
 
-<section class="vr"><div class="wrap reveal">
-  <img class="vr-frame" src="assets/vr-frame.webp" alt="A character from a VR video, one picture per eye" loading="lazy">
-  <div><h3>VR ready</h3><p>Watch in HereSphere or DeoVR on your headset. Funsy follows along.</p>
+<section class="vr" id="vr"><div class="wrap reveal">
+  <img class="vr-frame" data-shot="headset-mapping" alt="Funsy VR in the headset: the list of videos and the scripts' cables to a Handy and a Lovense Edge, with the controls below" loading="lazy">
+  <div><h2>Watch in VR with Funsy VR <span class="beta">Beta</span></h2><p>Funsy's own player for your headset. Pick videos, map your toys and change settings without taking it off.</p>
     <ul class="vr-points">
-      <li><b>One setup for your screen and your headset.</b> Watch on your computer or in VR with the same devices and the same steps.</li>
-      <li><b>Nothing else to run on your computer.</b> Funsy talks to your headset and your toys directly.</li>
-      <li><b>Every device follows.</b> The Handy, Bluetooth toys and strokers all move in sync with what you watch.</li>
+      <li><b>Quest 3 or PC VR.</b> Install it on a Quest 3, or open it from Funsy with a headset connected to your computer.</li>
+      <li><b>Everything within reach.</b> Your videos, scripts and toys are all there in the headset.</li>
+      <li><b>Already use HereSphere or DeoVR?</b> They work with Funsy too.</li>
     </ul></div>
 </div></section>
 
@@ -559,7 +565,7 @@ programs.funsy.enable = true;'>Copy</button></div>
   </div>
   <!-- Shown once a release has the Quest app (?quest=1 previews it). -->
   <article class="platform headsets reveal" id="headsets" hidden>
-    <div class="get"><h3>VR headset</h3>
+    <div class="get"><h3>Funsy VR <span class="beta">Beta</span></h3>
       <p class="lead-sm">Funsy VR plays your videos in the headset. Your toys stay connected to Funsy on your computer.</p>
       <p class="arch">Quest 3</p>
       <a class="file" data-asset="quest" href="https://github.com/funsy-app/funsy-app/releases/latest">Funsy VR (.apk)<b>↓</b></a>
@@ -571,8 +577,8 @@ programs.funsy.enable = true;'>Copy</button></div>
         <li>In the Quest, install the free <a href="https://www.meta.com/experiences/lucid-vr-web-browser/1344144062119839/" target="_blank" rel="noopener">LuciD browser</a> and download Funsy VR with it. The Quest's own browser can't download apps.</li>
         <li>Open <b>Files → Download</b>, select Funsy VR and click <b>Install</b>. The first time, click <b>Settings</b> and turn on <b>Allow from this source</b>.</li>
         <li>Open <b>Funsy VR</b>. It's under <b>Unknown sources</b> in your library.</li>
+        <li>To have it with your other apps, open <a href="vr/">funsy-app.github.io/vr</a> in the Quest's own browser and choose <b>Add shortcut to Library</b> in its <b>⋮</b> menu.</li>
       </ol>
-      <p class="note"><b>Want it with your other apps?</b> Open <a href="vr/">funsy-app.github.io/vr</a> in the Quest's own browser and choose <b>Add shortcut to Library</b> in its <b>⋮</b> menu.</p>
     </div>
   </article>
   <p class="dl-help">Questions or problems? <a href="discord/" target="_blank" rel="noopener">Ask on Discord</a>.</p>
@@ -614,7 +620,7 @@ const THEMES = [
    that pauses it pauses the carousel too, and with reduced motion it stays. */
 const SHOTS = [
   ["player", "Built-in player"],
-  ["vr", "Your VR player"],
+  ["headset", "Funsy VR"],
   ["mapping", "Multi-axis strokers"],
   ["bluetooth", "Bluetooth built in"],
 ];
