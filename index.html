@@ -190,7 +190,8 @@
   /* vr */
   .vr { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); }
   .vr .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; padding: 72px 0; }
-  .vr-frame { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgba(0,0,0,.5); }
+  .vr .shots { aspect-ratio: 6 / 5; border-radius: 20px; border-color: var(--line); box-shadow: 0 24px 60px -24px rgba(0,0,0,.5); }
+  .vr .shot-tabs { margin-top: 20px; }
   .vr h2 { margin: 0 0 14px; font-size: 44px; line-height: 1.06; letter-spacing: -0.04em; font-weight: 700; text-wrap: balance; }
   .vr h2 .beta { margin-left: 6px; font-size: 13px; padding: 5px 11px; transform: translateY(-4px); }
   .vr p { margin: 0; font-size: 18px; color: var(--fg-2); }
@@ -509,7 +510,10 @@
 </div></section>
 
 <section class="vr" id="vr"><div class="wrap reveal">
-  <img class="vr-frame" data-shot="headset-mapping" alt="Funsy VR in the headset: the list of videos and the scripts' cables to a Handy and a Lovense Edge, with the controls below" loading="lazy">
+  <figure class="showcase vr-shots">
+    <div class="shots" id="vr-shots"></div>
+    <figcaption class="shot-tabs" id="vr-tabs" role="tablist" aria-label="Funsy VR in the headset"></figcaption>
+  </figure>
   <div><h2>Watch in VR with Funsy VR <span class="beta">Beta</span></h2><p>Funsy's own player for your headset. Pick videos, map your toys and change settings without taking it off.</p>
     <ul class="vr-points">
       <li><b>Quest 3 or PC VR.</b> Install it on a Quest 3, or open it from Funsy with a headset connected to your computer.</li>
@@ -613,7 +617,7 @@ const THEMES = [
   ["forest", "Forest", "#131e18", "#a8d878"], ["mono", "Mono", "#161616", "#ffffff"], ["light", "Light", "#f7f2e8", "#d97a3a"],
   ["blush", "Blush", "#faeef3", "#c4438a"], ["mist", "Mist", "#eef3f9", "#2a82b0"], ["sage", "Sage", "#eef4ed", "#5a8e3a"], ["paper", "Paper", "#f4f4f4", "#181818"],
 ];
-/* ---------- the app's pictures in the hero ----------
+/* ---------- the app's pictures, in the hero and for Funsy VR ----------
    One picture per feature, taken from the app in every theme
    (priv/scratch/site_shots.sh); the page shows its own theme's. The progress
    line under the current tab moves the carousel on when it fills, so a hover
@@ -624,31 +628,41 @@ const SHOTS = [
   ["mapping", "Multi-axis strokers"],
   ["bluetooth", "Bluetooth built in"],
 ];
-const shotsEl = document.getElementById("shots");
-const shotTabs = document.getElementById("shot-tabs");
-shotsEl.innerHTML = SHOTS.map(([id, label]) => `<img data-shot="${id}" alt="Funsy: ${label}" decoding="async">`).join("");
-shotTabs.innerHTML = SHOTS.map(([id, label]) =>
-  `<button class="shot-tab" role="tab" data-shot="${id}" aria-selected="false">${label}<i></i></button>`).join("");
+const VR_SHOTS = [
+  ["headset-player", "Player"],
+  ["headset-mapping", "Videos & mapping"],
+  ["headset-picture", "Picture"],
+  ["headset-open", "Open"],
+];
 const paintShots = () => document.querySelectorAll("img[data-shot]").forEach((img) => {
   img.src = `assets/shots/${img.dataset.shot}/${root.dataset.theme}.webp`;
 });
-const showShot = (id) => {
-  shotsEl.querySelectorAll("img").forEach((img) => img.classList.toggle("on", img.dataset.shot === id));
-  shotTabs.querySelectorAll(".shot-tab").forEach((tab) => {
-    tab.setAttribute("aria-selected", String(tab.dataset.shot === id));
-    tab.querySelector("i").replaceWith(document.createElement("i"));
+const carousel = (shotsId, tabsId, shots, first = shots[0][0]) => {
+  const shotsEl = document.getElementById(shotsId);
+  const tabs = document.getElementById(tabsId);
+  shotsEl.innerHTML = shots.map(([id, label]) => `<img data-shot="${id}" alt="Funsy: ${label}" decoding="async" loading="lazy">`).join("");
+  tabs.innerHTML = shots.map(([id, label]) =>
+    `<button class="shot-tab" role="tab" data-shot="${id}" aria-selected="false">${label}<i></i></button>`).join("");
+  const show = (id) => {
+    shotsEl.querySelectorAll("img").forEach((img) => img.classList.toggle("on", img.dataset.shot === id));
+    tabs.querySelectorAll(".shot-tab").forEach((tab) => {
+      tab.setAttribute("aria-selected", String(tab.dataset.shot === id));
+      tab.querySelector("i").replaceWith(document.createElement("i"));
+    });
+  };
+  tabs.addEventListener("click", (e) => {
+    const tab = e.target.closest(".shot-tab");
+    if (tab) show(tab.dataset.shot);
   });
+  tabs.addEventListener("animationend", (e) => {
+    const i = shots.findIndex(([id]) => id === e.target.parentElement.dataset.shot);
+    show(shots[(i + 1) % shots.length][0]);
+  });
+  show(first);
 };
-shotTabs.addEventListener("click", (e) => {
-  const tab = e.target.closest(".shot-tab");
-  if (tab) showShot(tab.dataset.shot);
-});
-shotTabs.addEventListener("animationend", (e) => {
-  const i = SHOTS.findIndex(([id]) => id === e.target.parentElement.dataset.shot);
-  showShot(SHOTS[(i + 1) % SHOTS.length][0]);
-});
+carousel("shots", "shot-tabs", SHOTS, SHOTS.some(([id]) => id === params.get("shot")) ? params.get("shot") : undefined);
+carousel("vr-shots", "vr-tabs", VR_SHOTS);
 paintShots();
-showShot(SHOTS.some(([id]) => id === params.get("shot")) ? params.get("shot") : SHOTS[0][0]);
 
 const dots = document.getElementById("dots");
 const themeName = document.getElementById("theme-name");
